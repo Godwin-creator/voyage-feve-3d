@@ -12,7 +12,8 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900 });
 const problems = [];
 page.on('pageerror', e => problems.push('Erreur JavaScript : ' + e.message));
-page.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text()) && !/GPU stall|GL Driver/.test(m.text())) problems.push('Console : ' + m.text()); });
+// resource failures are reported with their address by the two handlers below
+page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GPU stall|GL Driver/.test(m.text())) problems.push('Console : ' + m.text()); });
 page.on('requestfailed', r => { if (!/favicon|fonts\.g/.test(r.url())) problems.push('Requête échouée : ' + r.url()); });
 page.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) problems.push(`HTTP ${r.status()} : ${r.url()}`); });
 
