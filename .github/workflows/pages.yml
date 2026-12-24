@@ -1,21 +1,21 @@
-name: Vérifier et déployer
+name: Vérifier et contrôler le site en ligne
 
+# GitHub Pages publie le site depuis la branche main.
+# Ce workflow vérifie chaque envoi, puis contrôle le site en ligne après chaque publication.
 on:
   push:
     branches: [main]
   pull_request:
+  page_build:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   verifier:
     name: Vérifier la page
+    if: github.event_name != 'page_build'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,27 +34,20 @@ jobs:
           sleep 2
           node scripts/smoke.mjs http://localhost:8080/
 
-  deployer:
-    name: Déployer sur GitHub Pages
-    needs: verifier
-    # GitHub Pages gratuit demande un dépôt public : ce job attend que le dépôt le soit.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+  en-ligne:
+    name: Contrôler le site en ligne
+    if: github.event_name == 'page_build' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Préparer le site
-        run: |
-          mkdir _site
-          cp -r index.html style.css main.js assets _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-node@v4
         with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          node-version: 22
+      - name: Installer puppeteer-core
+        run: npm install --no-save --no-package-lock puppeteer-core@23
+      - name: Ouvrir le site publié dans Chrome sans écran
+        env:
+          READY: "#loader.done"
+        run: |
+          sleep 45
+          node scripts/smoke.mjs "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"

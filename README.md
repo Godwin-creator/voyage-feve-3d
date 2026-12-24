@@ -32,13 +32,13 @@ python3 -m http.server 8080
 # puis ouvrir http://localhost:8080
 ```
 
-## Vérification et déploiement automatiques
+## Vérification et mise en ligne automatiques
 
-À chaque envoi sur `main`, GitHub Actions :
+GitHub Pages publie le site depuis la branche `main`. GitHub Actions s'occupe des contrôles :
 
-1. vérifie le HTML, les fichiers référencés (images comprises) et la syntaxe JavaScript (`scripts/check.mjs`) ;
-2. ouvre la page dans Chrome sans écran et échoue si elle affiche une erreur ou si le chargement ne se termine pas (`scripts/smoke.mjs`) ;
-3. publie le site sur GitHub Pages si tout est vert (dépôt public seulement).
+1. à chaque envoi, il vérifie le HTML, les fichiers référencés et la syntaxe JavaScript (`scripts/check.mjs`) ;
+2. il ouvre la page dans Chrome sans écran et échoue si elle affiche une erreur ou ne démarre pas (`scripts/smoke.mjs`) ;
+3. après chaque publication de Pages, il ouvre le site en ligne et refait le même contrôle.
 
 ## Crédits des ressources
 
