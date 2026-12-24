@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le voyage d'une fève</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="lbox">
+    <p class="lbrand">ChainCacao</p>
+    <div class="lbar"><i id="lfill"></i></div>
+    <p id="ltext">Chargement de la page…</p>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"><i class="dot"></i><i class="ring"><span id="clabel"></span></i></div>
+
+<header class="top">
+  <a class="brand" href="#c1">ChainCacao</a>
+  <nav class="steps" aria-label="Chapitres">
+    <a href="#c1" data-i="0">Récolte</a><a href="#c2" data-i="1">Fermentation</a><a href="#c3" data-i="2">Séchage</a><a href="#c4" data-i="3">Registre</a><a href="#c5" data-i="4">Export</a>
+  </nav>
+  <span class="keys" id="keys">Touches 1 à 5 ou J / K</span>
+</header>
+
+<main id="story">
+  <section class="ch" id="c1" data-side="left">
+    <div class="copy">
+      <p class="kicker">Récolte, près de Kpalimé</p>
+      <h1>Chaque fève a une adresse.</h1>
+      <p>Au pied du mont Agou, une cabosse mûrit sur sa parcelle. ChainCacao enregistre son origine dès la récolte, avec la position GPS du champ.</p>
+      <p class="hint" id="hint1">Glisse sur la cabosse pour la tourner. Fais défiler pour suivre la fève.</p>
+    </div>
+  </section>
+  <section class="ch" id="c2" data-side="right">
+    <div class="copy">
+      <p class="kicker">Fermentation</p>
+      <h2>On ouvre, on note.</h2>
+      <p>Les fèves sortent de la cabosse avec leur pulpe blanche. Le lot reçoit un identifiant unique, lié à sa parcelle.</p>
+      <p class="chip">Lot TG-KPA-0427 <small>exemple</small></p>
+    </div>
+  </section>
+  <section class="ch" id="c3" data-side="left">
+    <div class="copy">
+      <p class="kicker">Séchage</p>
+      <h2>Une semaine au soleil.</h2>
+      <p>Sur les claies, les fèves passent du violet au brun. Chaque étape ajoute une ligne au registre : date, poids, coopérative.</p>
+    </div>
+  </section>
+  <section class="ch" id="c4" data-side="right">
+    <div class="copy">
+      <p class="kicker">Registre</p>
+      <h2>Une chaîne qu'on ne peut pas réécrire.</h2>
+      <p>Chaque étape devient un bloc sur la blockchain Polygon. Modifier un bloc casserait tous ceux qui suivent.</p>
+      <p class="hint" id="hint4">Survole un bloc pour lire ce qu'il contient.</p>
+    </div>
+  </section>
+  <section class="ch" id="c5" data-side="left">
+    <div class="copy">
+      <p class="kicker">Export</p>
+      <h2>De Lomé à Anvers, sans zone d'ombre.</h2>
+      <p>Le règlement européen contre la déforestation (EUDR) demande de prouver d'où vient chaque lot. L'importateur scanne le lot et voit tout le trajet.</p>
+    </div>
+  </section>
+  <section class="cta" id="c6">
+    <div class="ctabox">
+      <h2>ChainCacao</h2>
+      <p>Traçabilité café-cacao sur blockchain, 10<sup>e</sup> au Hackathon Miabe 2026. Construit avec React, Supabase et Solidity sur Polygon.</p>
+      <a class="btn" href="https://github.com/Godwin-creator" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </div>
+    <footer class="credits">
+      <p>Démo réalisée par Claude pour Godwin, décembre 2026. Les données de lot affichées sont des exemples.</p>
+      <p>Images : Terre de jour (Blue Marble), de nuit (Black Marble), relief et masque des océans, NASA Visible Earth, domaine public, fichiers repris du paquet libre three-globe. Lumière : panorama « Venice Sunset », Poly Haven, licence CC0. Cabosse, fèves, feuilles, claie et blocs : modélisés en code pour cette page.</p>
+    </footer>
+  </section>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<p id="nogl" hidden>Ton navigateur ne donne pas accès à WebGL : les textes restent lisibles, mais la scène 3D ne peut pas s'afficher.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
